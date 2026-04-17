@@ -1,0 +1,24 @@
+{
+  "name": "student-course-registration",
+  "version": "1.0.0",
+  "description": "Student Course Registration System with Express and EJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "student",
+    "registration",
+    "course",
+    "express",
+    "ejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.9"
+  }
+}

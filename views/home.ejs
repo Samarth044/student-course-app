@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Student Course Registration</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container full-height">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <span class="brand-icon">📚</span>
+        Student Course Registration
+      </div>
+      <div class="navbar-right">
+        <div class="user-greeting">Welcome, <strong><%= fullName %></strong>!</div>
+        <a href="/login" class="btn btn-secondary btn-small">
+          <span>Logout</span>
+          <span class="btn-icon">↪</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Navigation</h3>
+        </div>
+        <ul class="nav-list">
+          <li><a href="#dashboard" class="nav-link active" onclick="switchTab(event, 'dashboard')">📊 Dashboard</a></li>
+          <li><a href="#courses" class="nav-link" onclick="switchTab(event, 'courses')">📖 Available Courses</a></li>
+          <li><a href="#registered" class="nav-link" onclick="switchTab(event, 'registered')">✓ My Courses</a></li>
+          <li><a href="#profile" class="nav-link" onclick="switchTab(event, 'profile')">👤 My Profile</a></li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <section id="dashboard" class="section active-section">
+          <div class="section-header">
+            <h2>Dashboard</h2>
+          </div>
+          <div class="welcome-card">
+            <div class="welcome-icon">🎓</div>
+            <h3>Welcome to Your Academic Hub!</h3>
+            <p>Manage your courses, view your schedule, and track your academic progress all in one place.</p>
+            <div class="quick-stats">
+              <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Registered Courses</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Available Courses</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">A</div>
+                <div class="stat-label">Avg. Grade</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="courses" class="section">
+          <div class="section-header">
+            <h2>Available Courses</h2>
+            <p class="section-subtitle">Browse and register for your desired courses</p>
+          </div>
+          <div class="courses-grid">
+            <div class="course-card" style="animation-delay: 0.1s;">
+              <div class="course-badge">Popular</div>
+              <h4>Introduction to Computer Science</h4>
+              <p class="course-code"><strong>Code:</strong> CS101</p>
+              <p><strong>Instructor:</strong> Dr. Smith</p>
+              <p><strong>Time:</strong> MWF 10:00 AM - 11:30 AM</p>
+              <p class="course-credits"><strong>Credits:</strong> 3</p>
+              <button class="btn btn-primary btn-small course-btn">
+                <span>Register</span>
+                <span class="btn-icon">+</span>
+              </button>
+            </div>
+
+            <div class="course-card" style="animation-delay: 0.2s;">
+              <h4>Data Structures</h4>
+              <p class="course-code"><strong>Code:</strong> CS201</p>
+              <p><strong>Instructor:</strong> Dr. Johnson</p>
+              <p><strong>Time:</strong> TTh 1:00 PM - 2:30 PM</p>
+              <p class="course-credits"><strong>Credits:</strong> 4</p>
+              <button class="btn btn-primary btn-small course-btn">
+                <span>Register</span>
+                <span class="btn-icon">+</span>
+              </button>
+            </div>
+
+            <div class="course-card" style="animation-delay: 0.3s;">
+              <div class="course-badge badge-new">New</div>
+              <h4>Web Development</h4>
+              <p class="course-code"><strong>Code:</strong> CS301</p>
+              <p><strong>Instructor:</strong> Dr. Williams</p>
+              <p><strong>Time:</strong> MWF 1:00 PM - 2:30 PM</p>
+              <p class="course-credits"><strong>Credits:</strong> 3</p>
+              <button class="btn btn-primary btn-small course-btn">
+                <span>Register</span>
+                <span class="btn-icon">+</span>
+              </button>
+            </div>
+
+            <div class="course-card" style="animation-delay: 0.4s;">
+              <h4>Database Management</h4>
+              <p class="course-code"><strong>Code:</strong> CS401</p>
+              <p><strong>Instructor:</strong> Dr. Brown</p>
+              <p><strong>Time:</strong> TTh 3:00 PM - 4:30 PM</p>
+              <p class="course-credits"><strong>Credits:</strong> 3</p>
+              <button class="btn btn-primary btn-small course-btn">
+                <span>Register</span>
+                <span class="btn-icon">+</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="registered" class="section">
+          <div class="section-header">
+            <h2>My Registered Courses</h2>
+          </div>
+          <div class="info-box">
+            <div class="info-box-icon">📚</div>
+            <p>You haven't registered for any courses yet. Browse available courses and register to get started.</p>
+          </div>
+        </section>
+
+        <section id="profile" class="section">
+          <div class="section-header">
+            <h2>My Profile</h2>
+          </div>
+          <div class="profile-info">
+            <div class="profile-avatar">
+              <div class="avatar-placeholder">
+                <%= fullName.charAt(0).toUpperCase() %>
+              </div>
+            </div>
+            <div class="profile-details">
+              <div class="info-group">
+                <label>Full Name:</label>
+                <span><%= fullName %></span>
+              </div>
+              <div class="info-group">
+                <label>Username:</label>
+                <span>@<%= username %></span>
+              </div>
+              <div class="info-group">
+                <label>Email:</label>
+                <span><%= email %></span>
+              </div>
+              <div class="info-group">
+                <label>Student ID:</label>
+                <span>#<%= userId %></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2026 Student Course Registration System. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(e, tabId) {
+      e.preventDefault();
+      
+      // Hide all sections
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => {
+        section.classList.remove('active-section');
+      });
+      
+      // Remove active class from all nav links
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Show selected section
+      document.getElementById(tabId).classList.add('active-section');
+      
+      // Add active class to clicked link
+      e.target.closest('.nav-link').classList.add('active');
+    }
+
+    // Add click event to course buttons
+    document.querySelectorAll('.course-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.classList.add('clicked');
+        setTimeout(() => this.classList.remove('clicked'), 200);
+      });
+    });
+  </script>
+</body>
+</html>
